@@ -8,6 +8,20 @@ from discord.ext import commands
 from player import Player
 from season import Season
 
+def create_stats_embed(stats):
+    """Embed API Stats"""
+    embed = discord.Embed(title=f"PUBG Stats for {stats['player_name']}", color=0x00ff00)
+    
+    summary_text = f"K/D: {stats['Summary']['K/D']}\nWin Rate: {stats['Summary']['Win Rate']}%\nTotal Kills: {stats['Summary']['Total Kills']}"
+    embed.add_field(name="Summary", value=summary_text, inline=False)
+
+    combat_text = "\n".join(f"{key}: {value}" for key, value in stats['Combat Stats'].items())
+    embed.add_field(name="Combat Stats", value=combat_text, inline=True)
+
+    survival_text = "\n".join(f"{key}: {value}" for key, value in stats['Survival Stats'].items())
+    embed.add_field(name="Survival Stats", value=survival_text, inline=True)
+
+    return embed
 
 def main():
     """Run the Discord bot."""
@@ -67,7 +81,8 @@ def main():
 
         stats = player.get_player_season_stats(player_id, season_id, header, game_mode_stats[game_mode])
         await ctx.send(f"Fetching {game_mode} stats for {player_name}\n")
-        await ctx.send(stats)
+        embed = create_stats_embed(stats)
+        await ctx.send(embed=embed)
 
     bot.run(token)
 
