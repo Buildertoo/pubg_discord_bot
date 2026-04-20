@@ -31,11 +31,40 @@ class Player:
         except KeyError:
             return f"Error: No stats available for {self.player_name} in mode {mode}."
 
-        formatted_stats: str = f"\n{mode.capitalize()}:\n"
-        for key, value in stats.items():
-            formatted_stats += f"{key.capitalize()}: {value}\n"
+        # formatted_stats: str = f"\n{mode.capitalize()}:\n"
+        # for key, value in stats.items():
+        #     formatted_stats += f"{key.capitalize()}: {value}\n"
 
-        return formatted_stats
+        # return formatted_stats
+
+        organized_stats = {
+            "player_name": self.player_name,
+            "Summary": {
+                "K/D": round(stats['kills'] / stats['losses'], 2) if stats['losses'] != 0 else float('inf'),
+                "Avg. Damage": round(stats['damageDealt'] / stats['roundsPlayed'], 2) if stats['roundsPlayed'] != 0 else float('inf'),
+                "Win Rate": round((stats['wins'] / stats['roundsPlayed']) * 100, 1),
+                "Total Kills": stats['kills'],
+                "Top 10s": stats['top10s']
+            },
+            "Combat Stats": {
+                "Kills": stats['kills'],
+                "Assists": stats['assists'],
+                "Headshots": stats['headshotKills'],
+                "Longest Kill": stats['longestKill'],
+                "DBNOs": stats['dBNOs'],
+                "Team Kills": stats['teamKills'],
+                "Most Kills in a Round": stats['roundMostKills'],
+                "Suicides": stats['suicides']
+            },
+            "Survival Stats": {
+                "Avg. Revives": round(stats['revives'] / stats['roundsPlayed'], 2),
+                "Avg. Heals": round(stats['heals'] / stats['roundsPlayed'], 2),
+                "Avg. Boosts": round(stats['boosts'] / stats['roundsPlayed'], 2),
+                "Longest Time Survived (mins)": round(stats['mostSurvivalTime'] / 60)
+            }
+        }
+
+        return organized_stats
 
     def get_player_id(self, header: dict) -> str:
         """Parse JSON data to fetch a player's account ID from a specified username.
