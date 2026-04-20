@@ -1,4 +1,4 @@
-"""Runs a discord bot that fetches and displays PUBG player statistics."""
+"""Runs a discord bot that fetches and displays PUBG player statistics from PUBG API."""
 
 import os
 from typing import Final, Dict
